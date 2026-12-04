@@ -1,6 +1,6 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
 
-namespace GastosApp
+namespace GastosApp.Resources.Styles
 {
     public partial class App : Application
     {

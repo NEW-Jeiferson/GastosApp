@@ -1,0 +1,28 @@
+<!--<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+ xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+ xmlns:vm="clr-namespace:GastosApp.ViewModels"
+ xmlns:models="clr-namespace:GastosApp.Models"
+ x:Class="GastosApp.Views.GastosPage"
+ x:DataType="vm:GastosViewModel"
+ Title="Mis gastos">
+    
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <Button Grid.Row="0" Text="+ Nuevo gasto" />
+        
+    </Grid>
+
+    <CollectionView ItemsSource="{Binding Gastos}">
+        <CollectionView.ItemTemplate>
+            <DataTemplate x:DataType="models:Gasto">
+                <Border Padding="12" Margin="0,4" StrokeShape="RoundRectangle 10" Stroke="#D0D5DD">
+                    <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto">
+                        <Label Text="{Binding Descripcion}" FontAttributes="Bold" />
+                        <Label Grid.Column="1" Text="{Binding Monto, StringFormat='RD$ {0:N2}'}" />
+                        <Label Grid.Row="1" Text="{Binding Categoria}" TextColor="Gray" />
+                        <Label Grid.Row="1" Grid.Column="1" Text="{Binding Fecha, StringFormat='{0:dd/MM/yyyy}'}" </Grid>
+                </Border>
+            </DataTemplate>
+        </CollectionView.ItemTemplate>
+    </CollectionView>
+        
+</ContentPage-->

@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using GastosApp.Resources.Styles;
+using Microsoft.Extensions.Logging;
 
 namespace GastosApp
 {

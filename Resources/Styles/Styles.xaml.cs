@@ -1,0 +1,9 @@
+namespace GastosApp.Resources.Styles;
+
+public partial class Styles : ContentPage
+{
+	public Styles()
+	{
+		InitializeComponent();
+	}
+}
