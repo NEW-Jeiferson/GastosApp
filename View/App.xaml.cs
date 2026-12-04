@@ -1,4 +1,5 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using GastosApp.View;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace GastosApp
 {
@@ -11,7 +12,7 @@ namespace GastosApp
 
         protected override Window CreateWindow(IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(new SplashPage());
         }
     }
 }

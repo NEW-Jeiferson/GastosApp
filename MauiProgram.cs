@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿using GastosApp.Data;
+using GastosApp.View;
+using Microsoft.Extensions.Logging;
 
 namespace GastosApp
 {
@@ -16,10 +18,12 @@ namespace GastosApp
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
-
+            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddTransient<SplashPage>();
             return builder.Build();
         }
     }
 }
+
