@@ -18,6 +18,8 @@ namespace GastosApp
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
+            
+            builder.Services.AddSingleton<IGastoRepository, GastoRepository>();
 
             return builder.Build();
         }
