@@ -1,5 +1,4 @@
 ﻿using SQLite;
-using Models;
 using Microsoft.Maui.Storage;
 
 namespace GastosApp.Data
@@ -8,7 +7,7 @@ namespace GastosApp.Data
     {
         private SQLiteAsyncConnection? _conexion;
         
-        public async Task<SQLiteAsyncConnection> AbrirAsync()
+        public async Task<SQLiteAsyncConnection> ObtenerConexionAsync()
         {
             if (_conexion is not null) return _conexion;
 

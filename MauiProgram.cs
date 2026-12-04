@@ -22,6 +22,8 @@ namespace GastosApp
 #endif
             builder.Services.AddSingleton<DatabaseService>();
             builder.Services.AddTransient<SplashPage>();
+            builder.Services.AddTransient<MainPage>();
+
             return builder.Build();
         }
     }
