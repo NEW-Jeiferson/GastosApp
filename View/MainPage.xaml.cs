@@ -1,24 +1,22 @@
-﻿namespace GastosApp
+﻿using GastosApp.ViewModels;
+
+namespace GastosApp
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
+        private readonly GastosListaViewModel _viewModel;
 
-        public MainPage()
+        public MainPage(GastosListaViewModel viewModel)
         {
             InitializeComponent();
+            _viewModel = viewModel;
+            BindingContext = _viewModel;
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        protected override async void OnAppearing()
         {
-            count++;
-
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+            base.OnAppearing();
+            await _viewModel.CargarCommand.ExecuteAsync(null);
         }
     }
 }

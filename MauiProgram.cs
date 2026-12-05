@@ -1,5 +1,7 @@
 ﻿using GastosApp.Data;
+using GastosApp.Repository;
 using GastosApp.View;
+using GastosApp.ViewModels;
 using Microsoft.Extensions.Logging;
 
 namespace GastosApp
@@ -21,8 +23,11 @@ namespace GastosApp
             builder.Logging.AddDebug();
 #endif
             builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<IGastoRepository, GastoRepository>();
             builder.Services.AddTransient<SplashPage>();
             builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<GastosListaViewModel>();
+            builder.Services.AddTransient<NuevoGastoViewModel>();
 
             return builder.Build();
         }

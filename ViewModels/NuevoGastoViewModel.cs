@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using CommunityToolkit.Mvvm.ComponentModel;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using GastosApp.Repository;
-using GastosApp.ViewModels;
+using System.Globalization;
 
 namespace GastosApp.ViewModels
 {
-    internal class NuevoGastoViewModel : ObservableObject
+    public partial class NuevoGastoViewModel : ObservableObject
     {
         private readonly IGastoRepository _repo;
         
@@ -25,18 +22,33 @@ namespace GastosApp.ViewModels
 
         }
 
-        public object gastosValidator { get; private set; }
-
         [RelayCommand]
         public async Task GuardarAsync()
         {
-            mensajeError = gastosValidator.Validar(descripcion, monto, fecha);
-            if (mensajeError != string.Empty) return;
+            if (string.IsNullOrWhiteSpace(descripcion))
+            {
+                mensajeError = "La descripción es obligatoria.";
+                return;
+            }
 
-            var gasto = new GastoRepository
+            if (string.IsNullOrWhiteSpace(categoria))
+            {
+                mensajeError = "La categoría es obligatoria.";
+                return;
+            }
+
+            if (!decimal.TryParse(monto, NumberStyles.Number, CultureInfo.CurrentCulture, out var montoNumerico) || montoNumerico <= 0)
+            {
+                mensajeError = "Introduce un importe válido mayor que cero.";
+                return;
+            }
+
+            mensajeError = string.Empty;
+
+            var gasto = new Gastos
             {
                 Descripcion = descripcion,
-                Monto = double.Parse(monto),
+                Monto = montoNumerico,
                 Categoria = categoria,
                 Fecha = fecha
             };
@@ -45,8 +57,7 @@ namespace GastosApp.ViewModels
             {
                 await _repo.AgregarAsync(gasto);
                 await Shell.Current.GoToAsync("..");
-            
-            
+            }
             catch 
             {
                 mensajeError = "No me pudo guardar. Intenta de nuevo.";
