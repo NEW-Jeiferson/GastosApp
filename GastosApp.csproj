@@ -78,8 +78,14 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <MauiXaml Update="View\SplashPage.xaml">
+	  <MauiXaml Update="View\AgregarGastoPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="View\SplashPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
+	  <MauiXaml Update="View\AgregarGastoPage.xaml">
+		<Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
 	</ItemGroup>
 

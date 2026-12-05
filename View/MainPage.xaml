@@ -4,7 +4,7 @@
              x:Class="GastosApp.MainPage"
              Title="Mis gastos">
     <Grid Padding="20" RowDefinitions="Auto,Auto,*" RowSpacing="16">
-        <Grid ColumnDefinitions="*,Auto">
+        <Grid ColumnDefinitions="*,Auto,Auto">
             <VerticalStackLayout Spacing="4">
                 <Label Text="Mis gastos" FontSize="28" FontAttributes="Bold" />
                 <Label Text="Consulta tus gastos registrados" TextColor="{StaticResource Gray600}" />
@@ -12,6 +12,10 @@
             <Button Grid.Column="1"
                     Text="Actualizar"
                     Command="{Binding CargarCommand}"
+                    VerticalOptions="Center" />
+            <Button Grid.Column="2"
+                    Text="Nuevo gasto"
+                    Clicked="OnNuevoGastoClicked"
                     VerticalOptions="Center" />
         </Grid>
 

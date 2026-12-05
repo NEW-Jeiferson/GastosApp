@@ -18,5 +18,10 @@ namespace GastosApp
             base.OnAppearing();
             await _viewModel.CargarCommand.ExecuteAsync(null);
         }
+
+        private async void OnNuevoGastoClicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(View.AgregarGastoPage));
+        }
     }
 }

@@ -26,6 +26,7 @@ namespace GastosApp
             builder.Services.AddSingleton<IGastoRepository, GastoRepository>();
             builder.Services.AddTransient<SplashPage>();
             builder.Services.AddTransient<MainPage>();
+            builder.Services.AddTransient<AgregarGastoPage>();
             builder.Services.AddTransient<GastosListaViewModel>();
             builder.Services.AddTransient<NuevoGastoViewModel>();
 

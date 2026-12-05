@@ -27,23 +27,23 @@ namespace GastosApp.ViewModels
         {
             if (string.IsNullOrWhiteSpace(descripcion))
             {
-                mensajeError = "La descripción es obligatoria.";
+                MensajeError = "La descripción es obligatoria.";
                 return;
             }
 
             if (string.IsNullOrWhiteSpace(categoria))
             {
-                mensajeError = "La categoría es obligatoria.";
+                MensajeError = "La categoría es obligatoria.";
                 return;
             }
 
             if (!decimal.TryParse(monto, NumberStyles.Number, CultureInfo.CurrentCulture, out var montoNumerico) || montoNumerico <= 0)
             {
-                mensajeError = "Introduce un importe válido mayor que cero.";
+                MensajeError = "Introduce un importe válido mayor que cero.";
                 return;
             }
 
-            mensajeError = string.Empty;
+            MensajeError = string.Empty;
 
             var gasto = new Gastos
             {
@@ -60,7 +60,7 @@ namespace GastosApp.ViewModels
             }
             catch 
             {
-                mensajeError = "No me pudo guardar. Intenta de nuevo.";
+                MensajeError = "No se pudo guardar. Intenta de nuevo.";
             }
         }
     }

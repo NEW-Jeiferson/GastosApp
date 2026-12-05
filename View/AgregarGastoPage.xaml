@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="GastosApp.View.AgregarGastoPage"
+             Title="Nuevo Gasto"
+             BackgroundColor="White"
+             Shell.BackgroundColor="Black"
+             Shell.TitleColor="White">
+
+    <ContentPage.Resources>
+        <Style x:Key="TextoNormal" TargetType="Label">
+            <Setter Property="FontSize" Value="18" />
+            <Setter Property="FontAttributes" Value="Bold" />
+        </Style>
+
+        <Style x:Key="TextoError" TargetType="Label">
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="TextColor" Value="Red" />
+        </Style>
+    </ContentPage.Resources>
+
+    <Grid RowDefinitions="*,Auto">
+        <ScrollView Grid.Row="0" Padding="10">
+            <VerticalStackLayout Padding="10" Spacing="8">
+                <Label Text="Descripción" Style="{StaticResource TextoNormal}" />
+                <Entry Placeholder="Ej. Almuerzo"
+                       Text="{Binding Descripcion}" />
+
+                <Label Text="Monto" Style="{StaticResource TextoNormal}" />
+                <Entry Placeholder="0,00"
+                       Keyboard="Numeric"
+                       Text="{Binding Monto}" />
+
+                <Label Text="Categoría" Style="{StaticResource TextoNormal}" />
+                <Entry Placeholder="Ej. Combustible"
+                       Text="{Binding Categoria}" />
+
+                <Label Text="Fecha" Style="{StaticResource TextoNormal}" />
+                <DatePicker Format="dd/MM/yyyy"
+                            Date="{Binding Fecha}" />
+
+                <Label Text="{Binding MensajeError}"
+                       Style="{StaticResource TextoError}" />
+            </VerticalStackLayout>
+        </ScrollView>
+
+        <VerticalStackLayout Grid.Row="1" Padding="20" Spacing="8">
+            <Button Text="Guardar"
+                    Command="{Binding GuardarCommand}"
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    BorderColor="Black"
+                    BorderWidth="1"
+                    CornerRadius="12" />
+
+            <Button Text="Cancelar"
+                    Clicked="OnCancelarClicked"
+                    BackgroundColor="Transparent"
+                    TextColor="Black"
+                    BorderColor="Black"
+                    BorderWidth="1"
+                    CornerRadius="12" />
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>
