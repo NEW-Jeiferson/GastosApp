@@ -23,8 +23,8 @@ namespace GastosApp.Validaciones
 
             if (fecha.Date > DateTime.Today) return "la fecha no puede ser futura";
 
-            if (!decimal.TryParse)(montoTexto, NumberStyles.CultureInfo.CurrentCulture) return "monto exacto";
-
+            if (!decimal.TryParse(montoTexto, NumberStyles.Number, CultureInfo.CurrentCulture, out monto))
+                return "El monto debe ser un número válido.";
             return null;
         
         }
