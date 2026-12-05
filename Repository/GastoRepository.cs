@@ -1,14 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using GastosApp.Models;
+﻿using GastosApp.Data;
 
 namespace GastosApp.Repository
 {
     public class GastoRepository : IGastoRepository
     {
-        public class GastoRepository : IGastoRepository
-        {
             private readonly DatabaseService _database; 
             
 
@@ -55,4 +50,3 @@ namespace GastosApp.Repository
             }
         }
     }
-}
